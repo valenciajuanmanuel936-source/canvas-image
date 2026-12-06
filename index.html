@@ -129,6 +129,32 @@
   .soc { grid-area: soc; } .act { grid-area: act; } .rec { grid-area: rec; } .val { grid-area: val; }
   .rel { grid-area: rel; } .can { grid-area: can; } .seg { grid-area: seg; } .cos { grid-area: cos; } .ing { grid-area: ing; }
 
+  /* ---- Celular: los 9 recuadros en una sola columna, en el orden 1 a 9 ---- */
+  @media screen and (max-width: 760px) {
+    html, body { height: auto; min-height: 100%; }
+    body { overflow: auto; }
+    header { flex-wrap: wrap; white-space: normal; gap: 6px 8px; padding: 8px 10px; }
+    header h1 { font-size: 17px; width: 100%; }
+    .leyenda { font-size: 13px; gap: 10px; width: 100%; }
+    header .spacer, #bMarcador, #bFull { display: none; }
+    header button { font-size: 13px; padding: 6px 10px; }
+    #lienzo.activa { display: flex; flex-direction: column; gap: 10px; padding: 0 10px 12px; }
+    .bloque { padding: 10px 12px; flex: none; }
+    .bloque h2 { font-size: 18px; margin-bottom: 4px; }
+    .seg { order: 1; } .val { order: 2; } .can { order: 3; } .rel { order: 4; } .ing { order: 5; }
+    .rec { order: 6; } .act { order: 7; } .soc { order: 8; } .cos { order: 9; }
+    ul { overflow: visible; flex: none; }
+    li { font-size: 16px; padding: 4px 1.8em 4px 1em; word-break: normal; overflow-wrap: anywhere; }
+    li .x, .nota .x { display: block; }
+    input { font-size: 16px; padding: 10px; margin-top: 6px; }
+    #hoja2.activa { min-height: 70vh; padding: 0 6px 10px; }
+    .nota { font-size: 11px; max-width: 30%; }
+    input.nueva { width: 45%; }
+    footer { position: sticky; bottom: 0; font-size: 14px; padding: 0 6px; }
+    .pestana { padding: 10px 12px; }
+    footer .ayuda { display: none; }
+  }
+
   @media print {
     @page { size: landscape; margin: 8mm; }
     body { height: auto; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
